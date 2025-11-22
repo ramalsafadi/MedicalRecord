@@ -47,6 +47,75 @@ body {
 
 
 /* Container and Layout */
+/* Teeth Chart Styles */
+.teeth-chart {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 20px;
+  text-align: center;
+  overflow-x: auto;
+}
+
+.teeth-row {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin: 10px 0;
+}
+
+.teeth-divider {
+  height: 1px;
+  background: #cbd5e0;
+  margin: 10px 40px;
+}
+
+.tooth {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px;
+  transition: all 0.2s;
+  border-radius: 4px;
+}
+
+.tooth:hover:not(.readonly) {
+  background: #edf2f7;
+}
+
+.tooth.readonly {
+  cursor: default;
+}
+
+.tooth-shape {
+  width: 24px;
+  height: 30px;
+  background: #fff;
+  border: 1px solid #a0aec0;
+  border-radius: 4px 4px 10px 10px; /* Tooth shape */
+  margin-bottom: 4px;
+  transition: all 0.2s;
+}
+
+/* Selected State */
+.tooth.selected .tooth-shape {
+  background: #3182ce; /* Blue for treated */
+  border-color: #2b6cb0;
+  box-shadow: 0 0 5px rgba(49, 130, 206, 0.5);
+}
+
+.tooth-label {
+  font-size: 10px;
+  color: #718096;
+}
+
+.teeth-row-label {
+  font-size: 12px;
+  font-weight: bold;
+  color: #4a5568;
+}
 .app-container {
   max-width: 1400px;
   margin: 0 auto;

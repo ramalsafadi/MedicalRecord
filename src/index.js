@@ -2,6 +2,7 @@ const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
 const path = require('node:path');
 const fs = require('fs').promises;
 const fsSync = require('fs');
+const db = require('./database'); 
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (require('electron-squirrel-startup')) {
@@ -36,6 +37,50 @@ const createWindow = () => {
 };
 
 // IPC Handlers
+
+ipcMain.handle('db-get-patients', () => {
+  return db.getAll('patients');
+});
+
+ipcMain.handle('db-get-payments', () => {
+  return db.getAll('payments');
+});
+
+// 2. Safe Save Patient
+ipcMain.handle('db-save-patient', async (event, patientData) => {
+  try {
+    const success = db.upsertPatient(patientData);
+    if (!success) throw new Error("Write failed");
+    return { success: true };
+  } catch (error) {
+    console.error('Save Patient Error:', error);
+    return { success: false, error: error.message };
+  }
+});
+
+// 3. Safe Add Payment
+ipcMain.handle('db-add-payment', async (event, paymentData) => {
+  try {
+    const success = db.addPayment(paymentData);
+    if (!success) throw new Error("Write failed");
+    return { success: true };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+});
+ipcMain.handle('db-get-followup', async (event, patientId) => {
+  return db.getPatientFollowup(patientId);
+});
+
+ipcMain.handle('db-save-followup', async (event, patientId, sessions) => {
+  try {
+    const success = db.savePatientFollowup(patientId, sessions);
+    if (!success) throw new Error("Write failed");
+    return { success: true };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+});
 ipcMain.handle('read-csv', async (event, filePath) => {
   try {
     const data = await fs.readFile(filePath, 'utf8');
